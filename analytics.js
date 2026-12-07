@@ -119,16 +119,34 @@
     return (s.className || '').split(' ')[0] || s.tagName.toLowerCase();
   }
 
+  function bookingEntry() {
+    if (!document.referrer) return {};
+    var referrer = new URL(document.referrer);
+    if (referrer.origin !== location.origin) return {};
+    var path = referrer.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    var entries = {
+      '/': 'home',
+      '/index': 'home',
+      '/resources': 'insights',
+      '/ai-voice-agent-pilot': 'after_hours_pilot',
+      '/services': 'services',
+      '/solutions': 'examples',
+      '/about': 'about'
+    };
+    return Object.prototype.hasOwnProperty.call(entries, path) ? { booking_entry: entries[path] } : {};
+  }
+
   function bindEvents() {
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href]');
       if (!a) return;
       var href = a.getAttribute('href') || '';
       var text = (a.textContent || '').replace(/[↗︎↓→]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
-      if (/contact\.html/.test(href)) {
+      var destination = new URL(a.href);
+      if (destination.origin === location.origin && /^\/contact(?:\.html|\/)?$/.test(destination.pathname)) {
         window.asaTrack('cta_click', { cta_text: text, cta_location: sectionOf(a) });
-      } else if (/cal\.com/.test(href)) {
-        window.asaTrack('booking_link_click', { cta_text: text });
+      } else if (destination.origin === 'https://cal.com' && destination.pathname === '/aisalesadvisory/discovery-call') {
+        window.asaTrack('booking_link_click', Object.assign({ cta_text: text }, bookingEntry()));
       } else if (a.closest('header, .mobile-menu')) {
         window.asaTrack('nav_click', { link_text: text, link_url: href });
       }
@@ -147,9 +165,15 @@
     });
     if (typeof window.Cal === 'function') {
       try {
-        window.Cal('on', { action: 'linkReady', callback: function () { window.asaTrack('booking_calendar_view'); } });
-        window.Cal('on', { action: 'eventTypeSelected', callback: function () { window.asaTrack('booking_started'); } });
-        window.Cal('on', { action: 'bookingSuccessfulV2', callback: function () { window.asaTrack('generate_lead', { method: 'cal_com', lead_type: 'free_sales_checkup' }); } });
+        var bookingRecorded = false;
+        window.Cal('on', { action: 'linkReady', callback: function () { window.asaTrack('booking_calendar_view', bookingEntry()); } });
+        window.Cal('on', { action: 'bookerReady', callback: function () { window.asaTrack('booking_availability_view', bookingEntry()); } });
+        window.Cal('on', { action: 'eventTypeSelected', callback: function () { window.asaTrack('booking_started', bookingEntry()); } });
+        window.Cal('on', { action: 'bookingSuccessfulV2', callback: function () {
+          if (!loaded || bookingRecorded) return;
+          bookingRecorded = true;
+          window.asaTrack('generate_lead', Object.assign({ method: 'cal_com', lead_type: 'free_sales_checkup' }, bookingEntry()));
+        } });
       } catch (e) {}
     }
   }

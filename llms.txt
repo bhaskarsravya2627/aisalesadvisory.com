@@ -30,7 +30,8 @@ We also design and build voice agents for agencies and software firms to offer u
 - [What we do](https://aisalesadvisory.com/services.html): Advise, Build and Support in detail.
 - [Examples we've built](https://aisalesadvisory.com/solutions.html): two working prototypes, a Travel Sales & Care agent for travel sellers and a Service Desk agent for appointment-led service businesses. They show the approach, not products for sale. A Command Centre for overseeing agents is in build.
 - [Why us](https://aisalesadvisory.com/about.html): sales and operations people who build AI.
-- [AI sales guide](https://aisalesadvisory.com/resources.html): find where you're losing sales, run a focused pilot and know what to measure.
+- [Voice AI insights](https://aisalesadvisory.com/resources.html): find where you're losing sales, run a focused pilot and know what to measure.
+- [After-hours AI voice agent pilot scorecard](https://aisalesadvisory.com/ai-voice-agent-pilot.html): how to compare actionable enquiries, callback timeliness, exception routing and staff rework.
 - [Home and FAQ](https://aisalesadvisory.com/): why voice AI now, how it works, frequently asked questions.
 
 ## Contact
