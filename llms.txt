@@ -41,3 +41,7 @@ We also design and build voice agents for agencies and software firms to offer u
 ## Optional
 
 - [Privacy notice](https://aisalesadvisory.com/privacy.html): how we use personal data from bookings and analytics.
+
+- [When can a voice agent promise an appointment?](https://aisalesadvisory.com/voice-agent-appointment-booking.html) — A free slot, a booking request and a confirmed visit can look identical to a caller. Here’s what a garage should say at each step.
+
+- [What are missed calls worth to your garage?](https://aisalesadvisory.com/garage-missed-calls.html) — Estimate the weekly value of recovering service enquiries after callbacks, workshop capacity and costs. Try the calculator with your own figures.

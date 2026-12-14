@@ -119,14 +119,16 @@
     return (s.className || '').split(' ')[0] || s.tagName.toLowerCase();
   }
 
-  function bookingEntry() {
-    if (!document.referrer) return {};
-    var referrer = new URL(document.referrer);
+  function bookingEntry(click) {
+    if (!click && !document.referrer) return {};
+    var referrer = new URL(click ? location.href : document.referrer);
     if (referrer.origin !== location.origin) return {};
     var path = referrer.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     var entries = {
       '/': 'home',
       '/index': 'home',
+      '/voice-agent-appointment-booking': 'voice_agent_appointment_booking',
+      '/garage-missed-calls': 'garage_missed_calls',
       '/resources': 'insights',
       '/ai-voice-agent-pilot': 'after_hours_pilot',
       '/services': 'services',
@@ -144,9 +146,9 @@
       var text = (a.textContent || '').replace(/[↗︎↓→]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
       var destination = new URL(a.href);
       if (destination.origin === location.origin && /^\/contact(?:\.html|\/)?$/.test(destination.pathname)) {
-        window.asaTrack('cta_click', { cta_text: text, cta_location: sectionOf(a) });
+        window.asaTrack('cta_click', Object.assign({ cta_text: text, cta_location: sectionOf(a) }, bookingEntry(true)));
       } else if (destination.origin === 'https://cal.com' && destination.pathname === '/aisalesadvisory/discovery-call') {
-        window.asaTrack('booking_link_click', Object.assign({ cta_text: text }, bookingEntry()));
+        window.asaTrack('booking_link_click', Object.assign({ cta_text: text }, bookingEntry(true)));
       } else if (a.closest('header, .mobile-menu')) {
         window.asaTrack('nav_click', { link_text: text, link_url: href });
       }
